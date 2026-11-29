@@ -3,96 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2e9">
-  <meta name="description" content="郝富文杰的析证 InsightDesk 产品作品集。观看电商月报复核演示，查看原稿、复算值和统计口径。">
-  <title>析证 InsightDesk · 郝富文杰的产品作品集</title>
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="郝富文杰的个人项目析证。看电商运营如何从九月月报里 581.37 元的差额，追到退款应该算进哪一个月。">
+  <title>析证 InsightDesk · 电商月报复核</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #18362e;
-      --muted: #506159;
-      --paper: #f4f2e9;
-      --rule: #bcc5b6;
-      --serif: "STIX Two Text", Georgia, "Songti SC", SimSun, serif;
-      font-family: "Source Sans 3", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: var(--ink);
-      background: var(--paper);
+      --paper:#f8f6ef; --ink:#282821; --secondary:#57554d; --rule:#c9c4b7; --red:#963a2b;
+      --serif: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --figures: "Courier Prime", "Courier New", monospace;
+      font-family:var(--sans); color:var(--ink); background:var(--paper);
+      text-rendering:optimizeLegibility;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header, main { width: min(1040px, calc(100% - 64px)); margin-inline: auto; }
-    header {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding-block: 20px; border-bottom: 1px solid var(--rule);
+    * {box-sizing:border-box}
+    body,h1,h2,p,figure {margin:0}
+    a {color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+    a:hover {color:var(--red)}
+    a:focus-visible,video:focus-visible {outline:3px solid var(--red);outline-offset:4px}
+    .wrap {width:min(1232px,calc(100% - clamp(38px,12vw,176px)));margin-inline:auto}
+    .mast {display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:68px;border-bottom:1px solid var(--ink);font-size:14px}
+    .mast a {display:inline-flex;min-height:44px;align-items:center;text-decoration:none;gap:.5em}
+    .byline {color:var(--secondary)}
+    .hero {display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(30px,5vw,76px);align-items:center;padding-block:clamp(30px,5vw,72px)}
+    .product-type {color:var(--red);font-weight:650;font-size:14px;margin-bottom:12px}
+    h1 {font:600 clamp(45px,5.6vw,82px)/1 var(--serif);letter-spacing:-.055em}
+    h1 span {display:block;font-size:.54em;font-weight:400;letter-spacing:-.035em;margin-top:.17em}
+    .intro {font-size:clamp(16px,1.35vw,20px);line-height:1.8;margin-top:22px}
+    .contribution {font-size:14px;line-height:1.8;color:var(--secondary);margin-top:10px}
+    .brief {display:inline-flex;align-items:center;min-height:44px;gap:8px;font-size:14px;font-weight:650;margin-top:8px}
+    .media {min-width:0}
+    video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#242821;border:1px solid #b6b4a6}
+    figcaption {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;border-bottom:1px solid var(--rule);padding:9px 0;font-size:13px;line-height:1.65;color:var(--secondary)}
+    figcaption strong {color:var(--ink);font-weight:640}
+    figcaption a {white-space:nowrap}
+    .case {border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);column-gap:clamp(30px,5vw,76px);row-gap:22px;padding-block:clamp(28px,4.2vw,58px)}
+    h2 {font:600 clamp(26px,3vw,42px)/1.3 var(--serif);letter-spacing:-.045em}
+    .case h2 span {display:block}
+    .case h2 .amount {font-family:Georgia,serif;letter-spacing:-.02em;color:var(--red);font-variant-numeric:lining-nums tabular-nums}
+    .case-intro p {line-height:1.8;color:var(--secondary);margin-top:14px;max-width:35em;font-size:15px}
+    .ledger {min-width:0}
+    table {width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}
+    th,td {padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+    th {font-size:12px;color:var(--secondary);font-weight:570;letter-spacing:.02em}
+    .money {text-align:right;white-space:nowrap;font-family:var(--figures);font-size:clamp(17px,1.7vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.055em;line-height:1.2}
+    .number-head {text-align:right;width:35%}
+    tbody tr:last-child td {border-bottom-color:var(--ink)}
+    .finding {margin-top:12px;line-height:1.8;font-size:15px}
+    .method {border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);column-gap:clamp(30px,5vw,76px);padding-block:30px 48px}
+    .method h2 {font-size:clamp(22px,2.2vw,30px)}
+    .method p {line-height:1.8;font-size:15px;color:var(--secondary)}
+    .method p + p {margin-top:8px}
+    footer {border-top:1px solid var(--ink);padding-block:17px 28px;color:var(--secondary);font-size:13px}
+    @media(max-width:800px){
+      .wrap{width:calc(100% - 40px)}
+      .mast{min-height:54px}
+      .hero,.case,.method{grid-template-columns:1fr}
+      .hero{gap:18px;padding-block:28px}
+      h1 span{display:inline;font-size:.52em;margin-left:12px}
+      .intro{margin-top:13px}.product-type{margin-bottom:8px}
+      .case h2 span,.case h2 .amount{display:inline}.case h2 span + span{margin-left:.12em}
+      .case{row-gap:12px}.method{row-gap:12px;padding-bottom:30px}
     }
-    .byline { font-size: 14px; color: var(--muted); }
-    .byline strong { color: var(--ink); margin-right: 10px; }
-    .brief-link {
-      display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 15px;
-      background: #254f40; color: white; border-radius: 2px;
-      text-decoration: none; font-size: 14px; white-space: nowrap;
+    @media(max-width:450px){
+      .wrap{width:calc(100% - 30px)}
+      .mast,.contribution,.brief,.finding,.method p{font-size:14px}
+      .hero{padding-top:23px}.intro{line-height:1.65}
+      .case-intro p{margin-top:9px}table{font-size:14px}
     }
-    .brief-link:hover { background: #173d30; }
-    .brief-link small { font-size: 11px; }
-    a:focus-visible, video:focus-visible { outline: 3px solid #a95236; outline-offset: 4px; }
-    main { padding-block: clamp(24px, 4vw, 48px) 52px; }
-    h1, h2, p, figure, dl, dd { margin: 0; }
-    h1 {
-      color: var(--ink); font: 600 clamp(37px, 6.4vw, 76px)/1.08 var(--serif);
-      letter-spacing: -.045em;
-    }
-    h1 span { font-weight: 400; }
-    .intro { margin-top: 12px; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); line-height: 1.65; }
-    figure { margin-top: clamp(20px, 3vw, 32px); }
-    video {
-      display: block; width: 100%; max-height: 62vh; aspect-ratio: 16 / 9;
-      object-fit: contain; background: #1e3430; border: 1px solid var(--rule);
-    }
-    figcaption { color: var(--muted); margin-top: 9px; font-size: 13px; line-height: 1.6; }
-    figcaption strong { color: var(--ink); margin-right: 8px; }
-    .case { border-top: 2px solid var(--ink); margin-top: 28px; padding-top: 20px; }
-    h2 { font: 600 clamp(21px, 3vw, 33px)/1.4 var(--serif); }
-    dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 660px; margin-block: 20px 14px; }
-    dl > div { border-left: 2px solid var(--rule); padding-left: 13px; min-width: 0; }
-    dl > div:last-child { border-color: #597b62; }
-    dt { color: var(--muted); font-size: 13px; }
-    dd { font: 400 clamp(23px, 4vw, 43px)/1.3 var(--serif); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-    dd small { font: 400 .45em/1 sans-serif; margin-left: 2px; }
-    .decision { max-width: 760px; font-size: 15px; line-height: 1.85; }
-    @media (max-width: 600px) {
-      header, main { width: calc(100% - 32px); }
-      header { padding-block: 12px; }
-      .byline { font-size: 12px; }
-      .byline strong { display: block; margin-bottom: 2px; }
-      .brief-link { font-size: 13px; min-height: 42px; align-items: center; }
-      .case { margin-top: 22px; padding-top: 15px; }
-      dl { gap: 10px; margin-top: 14px; }
-    }
+    @media print {body{background:white}.mast,.media,.brief{display:none}.hero,.case,.method{display:block;padding-block:16px}.ledger{margin-top:8px}}
   </style>
 </head>
 <body>
-  <header>
-    <p class="byline"><strong>郝富文杰</strong> AI 产品作品集</p>
-    <a class="brief-link" href="./析证_项目简报_郝富文杰.pdf">阅读项目简报 <small>PDF</small></a>
-  </header>
-  <main>
-    <h1>析证 <span lang="en">InsightDesk</span></h1>
-    <p class="intro">电商月报复核 Agent。运营提交月报原稿，逐句核对数字、统计口径和归因依据。</p>
-    <figure>
-      <video controls playsinline preload="metadata" poster="./workbench.png" aria-label="析证产品演示" aria-describedby="video-caption">
-        <source src="./析证_产品演示_郝富文杰.mp4" type="video/mp4">
-        <a href="./析证_产品演示_郝富文杰.mp4">观看 MP4 演示</a>
-      </video>
-      <figcaption id="video-caption"><strong>产品演示</strong>使用 1,108 笔合成订单，在本地规则模式下复核月报。</figcaption>
-    </figure>
-    <section class="case" aria-labelledby="case-title">
-      <h2 id="case-title">九月净销售额为什么差了 581.37 元？</h2>
-      <dl>
-        <div><dt>月报原稿</dt><dd>32,406.74 <small>元</small></dd></div>
-        <div><dt>按订单所属月复算</dt><dd>31,825.37 <small>元</small></dd></div>
-      </dl>
-      <p class="decision">按退款发生月扣减，恰好得到原稿数字。析证把两套计算依据交给运营核对。当原文只写「本月」，系统会保留已完成的核验，等用户补充月份后继续。</p>
+  <header class="mast wrap"><a id="back" href="https://fuwenjiehao-dev.github.io/portfolio/#agent"><span aria-hidden="true">←</span> 返回作品集</a><p class="byline">郝富文杰 · 个人项目</p></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="product-type">电商月报复核 Agent</p>
+        <h1 id="title">析证 <span lang="en">InsightDesk</span></h1>
+        <p class="intro">电商运营交月报前，要确认文中的数字和订单底账对得上。把原稿交给析证，它逐句核对销售额、退款和统计口径，生成一份可以查回订单的复核底稿。</p>
+        <p class="contribution">我把每条结论和生成它的查询放在一起。遇到「本月」这样缺少日期的写法，工作台保留已核结果，请运营补充月份，接着查同一条原句。</p>
+        <a class="brief" href="./析证_项目简报_郝富文杰.pdf">阅读一页项目简报 <span lang="en">PDF</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="media">
+        <video controls playsinline preload="metadata" width="1920" height="1080" poster="./workbench.png" aria-label="析证月报复核实录" aria-describedby="video-caption"><source src="./析证_产品演示_郝富文杰.mp4" type="video/mp4">可通过下方链接打开视频。</video>
+        <figcaption id="video-caption"><span><strong>工作台实录 · 46 秒</strong><br>本地规则模式，1,108 笔合成订单。</span><a href="./析证_产品演示_郝富文杰.mp4">单独播放 <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
     </section>
+    <section class="case" aria-labelledby="case-title">
+      <div class="case-intro"><h2 id="case-title"><span>九月净销售额，</span><span>为什么差了 <b class="amount">581.37</b> 元？</span></h2><p>订单成交和顾客退款可能跨月。同样一批数据，只要换一种退款归属方式，九月月报就会出现另一个数字。</p></div>
+      <div class="ledger">
+        <table aria-label="九月月报原稿与两种退款归属方式的净销售额"><thead><tr><th scope="col">取数依据</th><th scope="col" class="number-head">九月净销售额（元）</th></tr></thead><tbody>
+          <tr><td>运营提交的月报原稿</td><td class="money">32,406.74</td></tr>
+          <tr><td>复算 · 退款归入原订单所在月</td><td class="money">31,825.37</td></tr>
+          <tr><td>复算 · 退款归入实际退款月</td><td class="money">32,406.74</td></tr>
+        </tbody></table>
+        <p class="finding">按退款发生月复算，金额与原稿吻合。复核人可以打开这两条查询，和报告作者确认九月采用哪一种口径。</p>
+      </div>
+    </section>
+    <section class="method" aria-labelledby="method-title"><h2 id="method-title">哪些结论需要人来判断？</h2><div><p>例如，原稿说「销售下降是广告减少导致的」。订单能核实销售变化，归因还需要投放数据。析证会将这句标为「证据不足」，让运营补充依据。</p><p>底层用 LangGraph 串起查定义、复算和人工确认，用 SQLite 记录进度。交付前会重跑引用的只读查询。正式模型接口适配 DeepSeek 官方 API，视频演示使用本地规则。</p></div></section>
   </main>
+  <footer class="wrap">郝富文杰 · 个人项目，AI 辅助开发</footer>
+  <script>
+    const requestedRole = new URLSearchParams(window.location.search).get("role");
+    const role = requestedRole === "product" ? "product" : "agent";
+    document.getElementById("back").href = "https://fuwenjiehao-dev.github.io/portfolio/#" + role;
+  </script>
 </body>
 </html>
